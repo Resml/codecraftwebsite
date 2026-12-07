@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice — CodeCraft Solutions</title>
+  <link id="favicon-ico" rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link id="invoice-stylesheet" rel="stylesheet" href="/invoice/invoice.css" />
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('favicon-ico').href = '../favicon.ico?v=2';
+      document.getElementById('favicon-svg').href = '../assets/favicon.svg?v=2';
+      document.getElementById('invoice-stylesheet').href = './invoice.css';
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Top Action Toolbar (Hidden when printing/saving PDF) -->
+  <header class="app-bar no-print">
+    <div class="app-bar-left">
+      <a id="back-link" href="/" class="back-link" title="Back to CodeCraft Website">
+        <span class="mini-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="12" fill="#111110" />
+            <path d="M42 14H18L13 19V45L18 50H42V43H20V21H42V14Z" fill="#F4F1EA" />
+            <path d="M51 24H31.5L27 28.5V35.5L31.5 40H51V35H32.5V29H51V24Z" fill="#E0411E" />
+          </svg>
+        </span>
+        <span class="back-text">CodeCraft <strong>Billing</strong></span>
+      </a>
+      <span class="divider-v" aria-hidden="true"></span>
+      <div class="preset-group" role="group" aria-label="Invoice Presets">
+        <button type="button" class="preset-btn active" data-preset="krishnaniti">Krishnaniti</button>
+        <button type="button" class="preset-btn" data-preset="software">Custom Software</button>
+        <button type="button" class="preset-btn" data-preset="ai">AI &amp; Automation</button>
+        <button type="button" class="preset-btn" data-preset="ledgeros">LedgerOS License</button>
+        <button type="button" class="preset-btn" data-preset="buildvision">BuildVision AI</button>
+      </div>
+    </div>
+
+    <div class="app-bar-right">
+      <button type="button" id="toggle-editor-btn" class="btn-tool" aria-expanded="true">Hide Editor</button>
+      <button type="button" id="reset-btn" class="btn-tool">Reset</button>
+      <button type="button" id="print-btn" class="btn-tool">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path
+            d="M5 7V3h10v4M5 14H3a1 1 0 0 1-1-1V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-2M5 12h10v5H5v-5Z" />
+        </svg>
+        <span>Print</span>
+      </button>
+      <button type="button" id="download-pdf-btn" class="btn-primary">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M10 3v10m0 0-3.5-3.5M10 13l3.5-3.5M4 15v1.5A1.5 1.5 0 0 0 5.5 18h9a1.5 1.5 0 0 0 1.5-1.5V15" />
+        </svg>
+        <span>Download PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <!-- Left Editor Sidebar (Hidden when printing) -->
+    <aside class="editor-panel no-print" id="editor-panel" aria-label="Invoice Controls">
+      <section class="ed-section">
+        <h2 class="ed-title mono">01 · DOCUMENT &amp; STATUS</h2>
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Document Title</span>
+            <select id="in-doc-type">
+              <option value="INVOICE" selected>INVOICE</option>
+              <option value="TAX INVOICE">TAX INVOICE</option>
+              <option value="RECEIPT">RECEIPT</option>
+            </select>
+          </label>
+          <label class="ed-field">
+            <span>Payment Status</span>
+            <select id="in-status">
+              <option value="DUE" selected>Payment Due</option>
+              <option value="PAID">Paid</option>
+              <option value="PARTIAL">Partially Paid</option>
+              <option value="DRAFT">Draft</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Invoice Number</span>
+            <input type="text" id="in-number" value="CCS/INV/2026/001" />
+          </label>
+          <label class="ed-field">
+            <span>Currency</span>
+            <select id="in-currency">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Date of Issue</span>
+            <input type="date" id="in-issue-date" value="2026-12-07" />
+          </label>
+          <label class="ed-field">
+            <span>Date Due</span>
+            <input type="date" id="in-due-date" value="2026-12-07" />
+          </label>
+        </div>
+
+        <label class="ed-field">
+          <span>Reference / PO Number (Optional)</span>
+          <input type="text" id="in-po" placeholder="e.g. PO-2026-412" value="PO-2026-412" />
+        </label>
+      </section>
+
+      <section class="ed-section">
+        <h2 class="ed-title mono">02 · BILL TO (CLIENT)</h2>
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Client Name</span>
+            <input type="text" id="in-client-name" value="Rahul Kulkarni" />
+          </label>
+          <label class="ed-field">
+            <span>Company Name</span>
+            <input type="text" id="in-client-company" value="Apex Industrial Systems Pvt. Ltd."
+              placeholder="Optional" />
+          </label>
+        </div>
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Client Email</span>
+            <input type="email" id="in-client-email" value="accounts@apexsystems.in" />
+          </label>
+          <label class="ed-field">
+            <span>Client Phone</span>
+            <input type="text" id="in-client-phone" value="+91 98220 11402" placeholder="+91 ..." />
+          </label>
+        </div>
+        <label class="ed-field">
+          <span>Billing Address</span>
+          <textarea id="in-client-address" rows="2">Level 6, Baner Business Park, Baner Road,
+Pune, Maharashtra - 411045</textarea>
+        </label>
+        <label class="ed-field">
+          <span>Client Tax ID / GSTIN (Optional)</span>
+          <input type="text" id="in-client-tax" placeholder="Leave blank to hide" />
+        </label>
+      </section>
+
+      <section class="ed-section">
+        <div class="ed-head-row">
+          <h2 class="ed-title mono">03 · LINE ITEMS</h2>
+          <button type="button" id="add-item-btn" class="btn-add mono">+ Add Row</button>
+        </div>
+        <div id="items-editor-list" class="items-editor-list"></div>
+      </section>
+
+      <section class="ed-section">
+        <h2 class="ed-title mono">04 · TAX, DISCOUNT &amp; PAYMENT</h2>
+        <label class="ed-check">
+          <input type="checkbox" id="in-include-tax" />
+          <span>Add GST / Tax</span>
+        </label>
+        <div class="ed-grid-2" id="tax-controls-wrap" hidden>
+          <label class="ed-field">
+            <span>Tax Regime</span>
+            <select id="in-tax-mode">
+              <option value="gst_intra" selected>GST 18% (CGST 9% + SGST 9%)</option>
+              <option value="gst_inter">GST 18% (IGST)</option>
+              <option value="custom">Custom Tax %</option>
+            </select>
+          </label>
+          <label class="ed-field" id="custom-tax-wrap" hidden>
+            <span>Custom Tax %</span>
+            <input type="number" id="in-custom-tax" min="0" max="100" step="0.5" value="18" />
+          </label>
+        </div>
+
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Discount %</span>
+            <input type="number" id="in-discount" min="0" max="100" step="0.5" value="0" />
+          </label>
+          <label class="ed-field">
+            <span>Amount Paid</span>
+            <input type="number" id="in-paid" min="0" step="0.01" placeholder="0 (if unpaid)" />
+          </label>
+        </div>
+
+        <label class="ed-field">
+          <span>Company GSTIN / Reg ID</span>
+          <input type="text" id="in-company-tax" placeholder="Optional (hidden if empty)" />
+        </label>
+
+        <label class="ed-field">
+          <span>Accepted Payment Methods</span>
+          <input type="text" id="in-payment-methods" value="UPI / NEFT / RTGS / Cheque" />
+        </label>
+      </section>
+
+      <section class="ed-section">
+        <h2 class="ed-title mono">05 · BANK DETAILS</h2>
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Bank Name</span>
+            <input type="text" id="in-bank-name" placeholder="Enter bank name" value="SBI" />
+          </label>
+          <label class="ed-field">
+            <span>Account Name</span>
+            <input type="text" id="in-bank-acc-name" value="Hemant Patil" />
+          </label>
+        </div>
+        <div class="ed-grid-2">
+          <label class="ed-field">
+            <span>Account No.</span>
+            <input type="text" id="in-bank-acc-no" placeholder="Enter account number" value="62435811378" />
+          </label>
+          <label class="ed-field">
+            <span>IFSC Code</span>
+            <input type="text" id="in-bank-ifsc" placeholder="Enter IFSC code" value="SBIN0000455" />
+          </label>
+        </div>
+        <label class="ed-field">
+          <span>Branch</span>
+          <input type="text" id="in-bank-branch" placeholder="e.g. Pune City" value="Pune City" />
+        </label>
+      </section>
+
+      <section class="ed-section">
+        <div class="ed-head-row">
+          <h2 class="ed-title mono">06 · TERMS &amp; SIGNATORY</h2>
+          <div class="terms-quick-group">
+            <button type="button" class="btn-chip mono" data-terms-template="project">Project</button>
+            <button type="button" class="btn-chip mono" data-terms-template="subscription">Subscription</button>
+          </div>
+        </div>
+
+        <label class="ed-field">
+          <span>Terms &amp; Conditions (one per line)</span>
+          <textarea id="in-terms" rows="4">50% Advance payment before project initiation.
+Balance payment on project completion.
+Invoice is valid for 15 days from the date of issue.
+Late payments may incur additional charges.</textarea>
+        </label>
+
+        <label class="ed-field">
+          <span>Thank You Note</span>
+          <textarea id="in-thankyou"
+            rows="2">Thank you for your business. Please remit payment on or before the due date.</textarea>
+        </label>
+
+        <label class="ed-check">
+          <input type="checkbox" id="in-show-signature" checked />
+          <span>Include Authorized Signature Image</span>
+        </label>
+      </section>
+    </aside>
+
+    <!-- Live Printable A4 Sheet (Google / OpenAI Invoice Aesthetic) -->
+    <section class="sheet-stage" aria-label="Invoice Preview">
+      <article class="invoice-sheet" id="invoice-sheet">
+        <div class="sheet-accent-bar" aria-hidden="true">
+          <span class="accent-vermilion"></span>
+        </div>
+
+        <!-- Header: Brand + Invoice Title -->
+        <header class="inv-header">
+          <div class="inv-brand">
+            <div class="inv-logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <rect width="64" height="64" rx="12" fill="#111110" />
+                <path d="M42 14H18L13 19V45L18 50H42V43H20V21H42V14Z" fill="#F4F1EA" />
+                <path d="M51 24H31.5L27 28.5V35.5L31.5 40H51V35H32.5V29H51V24Z" fill="#E0411E" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="inv-company-name">CodeCraft <span class="inv-company-accent">Solutions</span></h1>
+            </div>
+          </div>
+
+          <div class="inv-title-block">
+            <span class="inv-doc-type" id="out-doc-type">INVOICE</span>
+          </div>
+        </header>
+
+        <!-- Meta Details & Parties (Google/OpenAI clean grid) -->
+        <section class="inv-meta-grid">
+          <div class="inv-parties">
+            <div class="party-col">
+              <span class="meta-label">FROM</span>
+              <strong class="party-name">CodeCraft Solutions</strong>
+              <p class="party-lines">
+                Building: Vinayak, Flt No: 1/13, Ground floor,
+                Prabhat Road Lane No 10, Swaroop Hotel Lane,
+                Deccan, Pune 411004, Maharashtra, India
+              </p>
+              <p class="party-contact">info@codecraft.net.in · www.codecraft.net.in</p>
+              <p class="party-contact">+91 87881 14603 / +91 70587 31515</p>
+              <p class="party-tax mono" id="out-company-tax" hidden></p>
+            </div>
+
+            <div class="party-col">
+              <span class="meta-label">BILL TO</span>
+              <strong class="party-name" id="out-client-name">Rahul Kulkarni</strong>
+              <p class="party-company" id="out-client-company">Apex Industrial Systems Pvt. Ltd.</p>
+              <p class="party-lines" id="out-client-address"></p>
+              <p class="party-contact" id="out-client-email"></p>
+              <p class="party-contact" id="out-client-phone"></p>
+              <p class="party-tax mono" id="out-client-tax" hidden></p>
+            </div>
+          </div>
+
+          <dl class="inv-details-list">
+            <div class="inv-detail-row">
+              <dt>Invoice No.</dt>
+              <dd class="mono" id="out-number">CCS/INV/2026/001</dd>
+            </div>
+            <div class="inv-detail-row">
+              <dt>Invoice Date</dt>
+              <dd id="out-issue-date">Dec 7, 2026</dd>
+            </div>
+            <div class="inv-detail-row">
+              <dt>Due Date</dt>
+              <dd id="out-due-date">Dec 7, 2026</dd>
+            </div>
+            <div class="inv-detail-row" id="out-po-row">
+              <dt>Reference / PO</dt>
+              <dd class="mono" id="out-po">PO-2026-412</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Signature OpenAI / Stripe / Google Headline Amount Banner -->
+        <section class="inv-headline-summary" aria-label="Invoice Summary">
+          <p class="summary-callout" id="out-summary-callout">₹0.00 due Dec 7, 2026</p>
+          <span class="summary-words" id="out-words"></span>
+        </section>
+
+        <!-- Line Items Table -->
+        <section class="inv-table-wrap">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th class="col-desc">Description</th>
+                <th class="col-qty">Qty</th>
+                <th class="col-rate">Unit price</th>
+                <th class="col-amount">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="out-items-body">
+              <tr>
+                <td>
+                  <span class="item-title">Krishnaniti — Political Management System</span>
+                  <span class="item-sub">All-in-One Political Management &amp; Analytics Platform</span>
+                </td>
+                <td class="td-num">1</td>
+                <td class="td-num">₹15,000.00</td>
+                <td class="td-num">₹15,000.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Totals & Bank / Payment Details -->
+        <section class="inv-totals-section">
+          <div class="inv-payment-box">
+            <div class="payment-subblock">
+              <span class="meta-label">BANK DETAILS</span>
+              <dl class="bank-rows" id="out-bank-rows">
+                <div class="bank-row">
+                  <dt>Bank Name</dt>
+                  <dd class="mono">SBI</dd>
+                </div>
+                <div class="bank-row">
+                  <dt>Account Name</dt>
+                  <dd class="mono">Hemant Patil</dd>
+                </div>
+                <div class="bank-row">
+                  <dt>Account No.</dt>
+                  <dd class="mono">62435811378</dd>
+                </div>
+                <div class="bank-row">
+                  <dt>IFSC Code</dt>
+                  <dd class="mono">SBIN0000455</dd>
+                </div>
+                <div class="bank-row">
+                  <dt>Branch</dt>
+                  <dd class="mono">Pune City</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="payment-subblock payment-methods-block">
+              <span class="meta-label">PAYMENT METHODS</span>
+              <p class="payment-text" id="out-payment-methods">UPI / NEFT / RTGS / Cheque</p>
+            </div>
+          </div>
+
+          <dl class="inv-totals-table" id="out-totals-table">
+            <div class="tot-row">
+              <dt>Subtotal</dt>
+              <dd id="out-subtotal">₹0.00</dd>
+            </div>
+            <div class="tot-row" id="out-discount-row" hidden>
+              <dt id="out-discount-label">Discount</dt>
+              <dd id="out-discount">-₹0.00</dd>
+            </div>
+            <div class="tot-row" id="out-tax-row-1" hidden>
+              <dt id="out-tax-label-1">CGST (9%)</dt>
+              <dd id="out-tax-val-1">₹0.00</dd>
+            </div>
+            <div class="tot-row" id="out-tax-row-2" hidden>
+              <dt id="out-tax-label-2">SGST (9%)</dt>
+              <dd id="out-tax-val-2">₹0.00</dd>
+            </div>
+            <div class="tot-row tot-strong">
+              <dt>Total</dt>
+              <dd id="out-total">₹0.00</dd>
+            </div>
+            <div class="tot-row" id="out-paid-row">
+              <dt>Amount paid</dt>
+              <dd id="out-paid">₹0.00</dd>
+            </div>
+            <div class="tot-row tot-due">
+              <dt>Amount due</dt>
+              <dd id="out-due">₹0.00</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Terms & Conditions, Thank You & Authorized Signatory -->
+        <footer class="inv-footer">
+          <div class="inv-terms-thankyou">
+            <div class="inv-notes-block" id="out-terms-block">
+              <span class="meta-label">TERMS &amp; CONDITIONS</span>
+              <ul class="inv-terms-list" id="out-terms">
+                <li>50% Advance payment before project initiation.</li>
+                <li>Balance payment on project completion.</li>
+                <li>Invoice is valid for 15 days from the date of issue.</li>
+                <li>Late payments may incur additional charges.</li>
+              </ul>
+            </div>
+            <div class="inv-thankyou-block" id="out-thankyou-block">
+              <span class="meta-label">THANK YOU!</span>
+              <p class="inv-thankyou-text" id="out-thankyou"></p>
+            </div>
+          </div>
+
+          <div class="inv-sign-block">
+            <img id="out-signature-img" src="/invoice/signature.png?v=2" alt="Authorized Signature"
+              class="inv-signature-img" />
+            <span class="sign-line"></span>
+            <strong>Authorized Signatory</strong>
+            <span>CodeCraft Solutions · Pune</span>
+          </div>
+        </footer>
+
+        <div class="inv-legal-strip mono">
+          <span>+91 87881 14603 / +91 70587 31515</span>
+          <span>info@codecraft.net.in</span>
+          <span>www.codecraft.net.in</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var isFile = window.location.protocol === 'file:';
+      if (isFile) {
+        var backLink = document.getElementById('back-link');
+        if (backLink) backLink.href = '../index.html';
+        var sigImg = document.getElementById('out-signature-img');
+        if (sigImg) sigImg.src = './signature.png?v=2';
+      }
+      var pdfLib = document.createElement('script');
+      pdfLib.async = false;
+      pdfLib.src = isFile ? './html2pdf.bundle.min.js' : '/invoice/html2pdf.bundle.min.js';
+      document.body.appendChild(pdfLib);
+      var script = document.createElement('script');
+      script.async = false;
+      script.src = isFile ? './invoice.js' : '/invoice/invoice.js';
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+
+</html>
