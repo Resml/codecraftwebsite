@@ -1,0 +1,6 @@
+codecraft/
+.DS_Store
+.git/
+node_modules/
+scripts/
+*.log

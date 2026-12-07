@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT) || 4173;
 
 const MIME_TYPES = {
@@ -31,9 +32,9 @@ const server = http.createServer(async (req, res) => {
     }
 
     const safePath = path.normalize(relativePath).replace(/^(\.\.[/\\])+/, '');
-    const fullPath = path.join(__dirname, safePath);
+    const fullPath = path.join(ROOT_DIR, safePath);
 
-    if (!fullPath.startsWith(__dirname)) {
+    if (!fullPath.startsWith(ROOT_DIR)) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Forbidden');
       return;
@@ -49,7 +50,7 @@ const server = http.createServer(async (req, res) => {
   } catch (err) {
     if (err && err.code === 'ENOENT') {
       try {
-        const notFoundPage = await fs.readFile(path.join(__dirname, '404.html'));
+        const notFoundPage = await fs.readFile(path.join(ROOT_DIR, '404.html'));
         res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(notFoundPage);
       } catch {
