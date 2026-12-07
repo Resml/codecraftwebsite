@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#111110"/>
+  <!-- Architectural Dark Grid -->
+  <g stroke="#262421" stroke-width="1">
+    <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400"/>
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+  </g>
+  <text x="36" y="40" fill="#A9A49A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="2">ENTERPRISE CLOUD &amp; SECURITY ARCHITECTURE</text>
+  <line x1="36" y1="54" x2="604" y2="54" stroke="#2C2A27"/>
+
+  <!-- 4 Architectural Pillars Cards -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <!-- Security -->
+    <rect x="36" y="76" width="132" height="106" rx="4" fill="#1A1917" stroke="#2F2D29"/>
+    <circle cx="58" cy="100" r="8" stroke="#E0411E" stroke-width="2"/>
+    <text x="50" y="136" fill="#F4F1EA" font-size="12" font-weight="700">SECURITY</text>
+    <text x="50" y="156" fill="#A9A49A" font-size="9.5">ENCRYPTED</text>
+
+    <!-- Reliability -->
+    <rect x="181" y="76" width="132" height="106" rx="4" fill="#1A1917" stroke="#2F2D29"/>
+    <rect x="196" y="94" width="14" height="12" rx="2" fill="#2A6F4E"/>
+    <text x="195" y="136" fill="#F4F1EA" font-size="12" font-weight="700">RELIABILITY</text>
+    <text x="195" y="156" fill="#A9A49A" font-size="9.5">99.8%+ SLA</text>
+
+    <!-- Scalability -->
+    <rect x="326" y="76" width="132" height="106" rx="4" fill="#1A1917" stroke="#2F2D29"/>
+    <path d="M342 106 L354 94 M347 94 H354 V101" stroke="#E0411E" stroke-width="2"/>
+    <text x="340" y="136" fill="#F4F1EA" font-size="12" font-weight="700">SCALABILITY</text>
+    <text x="340" y="156" fill="#A9A49A" font-size="9.5">AUTO-CLUSTER</text>
+
+    <!-- Performance -->
+    <rect x="471" y="76" width="133" height="106" rx="4" fill="#1A1917" stroke="#2F2D29"/>
+    <circle cx="493" cy="100" r="7" fill="#2A6F4E"/>
+    <text x="485" y="136" fill="#F4F1EA" font-size="12" font-weight="700">PERFORMANCE</text>
+    <text x="485" y="156" fill="#A9A49A" font-size="9.5">24/7 MONITORED</text>
+  </g>
+
+  <!-- Active Multi-Node Infrastructure Bus -->
+  <rect x="36" y="206" width="568" height="132" rx="4" fill="#171614" stroke="#2F2D29"/>
+  <path d="M84 272 H556" stroke="#3C3934" stroke-width="2"/>
+  <path d="M84 272 H320" stroke="#E0411E" stroke-width="2"/>
+  <path d="M320 272 H556" stroke="#2A6F4E" stroke-width="2"/>
+
+  <!-- Cluster Nodes -->
+  <g>
+    <rect x="64" y="244" width="110" height="56" rx="4" fill="#22201D" stroke="#E0411E" stroke-width="1.5"/>
+    <text x="80" y="268" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">EDGE GATEWAY</text>
+    <text x="80" y="286" fill="#A9A49A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">TLS / ZERO-TRUST</text>
+
+    <rect x="265" y="244" width="110" height="56" rx="4" fill="#F4F1EA"/>
+    <text x="280" y="268" fill="#111110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">API MESH</text>
+    <text x="280" y="286" fill="#57544D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">MULTI-INSTANCE</text>
+
+    <rect x="466" y="244" width="110" height="56" rx="4" fill="#22201D" stroke="#2A6F4E" stroke-width="1.5"/>
+    <text x="482" y="268" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">DATA CLUSTER</text>
+    <text x="482" y="286" fill="#A9A49A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">REPLICATED BACKUP</text>
+  </g>
+
+  <text x="36" y="372" fill="#A9A49A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">BANK-LEVEL SECURITY · CLOUD DEPLOYMENT · 24/7 MONITORING</text>
+</svg>

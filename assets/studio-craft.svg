@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#EAE5DB"/>
+  <!-- Architectural Grid -->
+  <g stroke="#D6D0C4" stroke-width="1">
+    <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400"/>
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+  </g>
+  <text x="36" y="40" fill="#57544D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="2">ENGINEERING CRAFT · CLEAN ARCHITECTURE</text>
+  <line x1="36" y1="54" x2="604" y2="54" stroke="#111110" stroke-opacity="0.16"/>
+
+  <!-- Left Window: Design System & Modular Tokens -->
+  <rect x="36" y="78" width="236" height="266" rx="6" fill="#FAF8F4" stroke="#111110" stroke-width="1.5"/>
+  <text x="54" y="106" fill="#57544D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.4">DESIGN TOKENS &amp; UI</text>
+  <line x1="54" y1="118" x2="254" y2="118" stroke="#D6D0C4"/>
+  <!-- Swatches -->
+  <rect x="54" y="134" width="38" height="38" rx="4" fill="#111110"/>
+  <rect x="102" y="134" width="38" height="38" rx="4" fill="#E0411E"/>
+  <rect x="150" y="134" width="38" height="38" rx="4" fill="#2A6F4E"/>
+  <rect x="198" y="134" width="38" height="38" rx="4" fill="#EAE5DB" stroke="#D6D0C4"/>
+  <!-- Wireframe UI Blocks -->
+  <rect x="54" y="192" width="182" height="44" rx="4" fill="#F4F1EA" stroke="#D6D0C4"/>
+  <rect x="68" y="206" width="84" height="6" rx="1" fill="#111110"/>
+  <rect x="68" y="220" width="126" height="4" rx="1" fill="#757067"/>
+  <rect x="54" y="248" width="86" height="72" rx="4" fill="#111110"/>
+  <rect x="66" y="264" width="44" height="5" rx="1" fill="#E0411E"/>
+  <rect x="66" y="278" width="60" height="4" rx="1" fill="#F4F1EA" fill-opacity="0.6"/>
+  <rect x="150" y="248" width="86" height="72" rx="4" fill="#F4F1EA" stroke="#D6D0C4"/>
+  <circle cx="193" cy="284" r="16" stroke="#2A6F4E" stroke-width="3"/>
+
+  <!-- Right Window: Clean Code & QA Gates -->
+  <rect x="292" y="78" width="312" height="266" rx="6" fill="#111110"/>
+  <circle cx="314" cy="100" r="4" fill="#E0411E"/>
+  <circle cx="328" cy="100" r="4" fill="#57544D"/>
+  <circle cx="342" cy="100" r="4" fill="#2A6F4E"/>
+  <text x="488" y="104" fill="#A9A49A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">CORE ENGINE</text>
+  <line x1="292" y1="118" x2="604" y2="118" stroke="#2C2A27"/>
+
+  <!-- Clean Geometric Code Structure Lines -->
+  <g transform="translate(314, 140)">
+    <rect x="0" y="0" width="52" height="7" rx="1" fill="#E0411E"/>
+    <rect x="62" y="0" width="96" height="7" rx="1" fill="#F4F1EA"/>
+    <rect x="18" y="22" width="82" height="7" rx="1" fill="#A9A49A"/>
+    <rect x="110" y="22" width="112" height="7" rx="1" fill="#F4F1EA" fill-opacity="0.45"/>
+    <rect x="18" y="44" width="66" height="7" rx="1" fill="#2A6F4E"/>
+    <rect x="94" y="44" width="136" height="7" rx="1" fill="#F4F1EA" fill-opacity="0.7"/>
+    <rect x="18" y="66" width="108" height="7" rx="1" fill="#A9A49A"/>
+    <rect x="0" y="88" width="38" height="7" rx="1" fill="#E0411E"/>
+  </g>
+
+  <!-- QA Check Badges Inside Terminal Card -->
+  <g transform="translate(314, 258)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
+    <rect x="0" y="0" width="84" height="62" rx="4" fill="#1D1B18" stroke="#2F2D29"/>
+    <text x="12" y="24" fill="#2A6F4E">PASS</text>
+    <text x="12" y="46" fill="#F4F1EA">UNIT QA</text>
+
+    <rect x="92" y="0" width="84" height="62" rx="4" fill="#1D1B18" stroke="#2F2D29"/>
+    <text x="104" y="24" fill="#2A6F4E">PASS</text>
+    <text x="104" y="46" fill="#F4F1EA">API TYPES</text>
+
+    <rect x="184" y="0" width="84" height="62" rx="4" fill="#1D1B18" stroke="#2F2D29"/>
+    <text x="196" y="24" fill="#E0411E">READY</text>
+    <text x="196" y="46" fill="#F4F1EA">CI/CD</text>
+  </g>
+
+  <text x="36" y="376" fill="#57544D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">CLEAN CODE · AUTOMATED TESTING · LONG-TERM MAINTAINABILITY</text>
+</svg>

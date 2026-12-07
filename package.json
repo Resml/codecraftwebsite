@@ -1,0 +1,11 @@
+{
+  "name": "codecraft-solutions-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official responsive corporate website for CodeCraft Solutions",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

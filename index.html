@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F4F1EA" />
+  <title>CodeCraft Solutions — Custom Software, AI &amp; Digital Products</title>
+  <meta name="description"
+    content="At CodeCraft Solutions, we build secure, scalable, and high-performance web, mobile, AI, and cloud software solutions for startups, SMEs, and enterprises." />
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('codecraft-studio-theme');
+        var theme = saved === 'ink' || saved === 'paper' ? saved : 'paper';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'paper');
+      }
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      try {
+        var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        var isReload = navEntries && navEntries[0] && navEntries[0].type === 'reload';
+        if (window.location.hash && isReload) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="scroll-hairline" class="scroll-hairline" aria-hidden="true"></div>
+  <div id="cursor-pill" class="cursor-pill mono" aria-hidden="true">VIEW PRODUCT ↗</div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="CodeCraft Solutions Home">
+        <span class="brand-mark-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect class="logo-bg" width="64" height="64" rx="12" />
+            <path class="logo-outer-c" d="M42 14H18L13 19V45L18 50H42V43H20V21H42V14Z" />
+            <path class="logo-inner-c" d="M51 24H31.5L27 28.5V35.5L31.5 40H51V35H32.5V29H51V24Z" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <strong>CodeCraft</strong>
+          <span>Solutions</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link" data-nav="work">Products</a>
+        <a href="#services" class="nav-link" data-nav="services">Services</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#architecture" class="nav-link" data-nav="architecture">Architecture</a>
+        <a href="#insights" class="nav-link" data-nav="insights">Insights</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" id="cmdk-trigger" class="cmdk-btn mono" aria-label="Open quick command menu"
+          title="Open Command Menu (Cmd/Ctrl + K)">
+          <span>Menu</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button type="button" id="theme-toggle" class="theme-switch mono"
+          aria-label="Switch between Paper and Ink theme">
+          <span id="theme-label">Ink Mode</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta magnetic">Start Your Project</a>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open menu"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"
+            aria-hidden="true">
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-backdrop" id="mobile-backdrop"></div>
+    <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-top">
+        <span class="mono mobile-eyebrow">CODECRAFT SOLUTIONS</span>
+        <button type="button" id="mobile-close-btn" class="icon-btn" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-links">
+        <a href="#work" class="mobile-link"><span>01</span> Products &amp; Solutions</a>
+        <a href="#services" class="mobile-link"><span>02</span> Our Services</a>
+        <a href="#about" class="mobile-link"><span>03</span> About CodeCraft</a>
+        <a href="#architecture" class="mobile-link"><span>04</span> Why Choose Us &amp; Architecture</a>
+        <a href="#insights" class="mobile-link"><span>05</span> Tech Insights</a>
+        <a href="#contact" class="mobile-link"><span>06</span> Contact Us</a>
+      </nav>
+      <div class="mobile-bottom">
+        <a href="mailto:info@codecraft.net.in" class="mono mobile-email">info@codecraft.net.in</a>
+        <a href="tel:+918788114603" class="mono mobile-email">+91 8788114603</a>
+        <a href="#contact" class="btn btn-primary btn-full mobile-cta">Start Your Project</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-meta-bar mono reveal">
+          <span>BUILT TO SCALE · INTELLIGENT SOFTWARE &amp; SCALABLE DIGITAL PRODUCTS</span>
+        </div>
+
+        <h1 class="hero-headline hero-writer" aria-label="Building software. Creating impact.">
+          <span class="hero-ghost" aria-hidden="true">
+            <span class="hero-line">Building software.</span>
+            <span class="hero-line">Creating <em>impact.</em></span>
+          </span>
+          <span class="hero-typed" aria-hidden="true">
+            <span class="hero-line"><span id="type-line-1">Building software.</span><span class="type-caret"
+                id="caret-line-1" hidden></span></span>
+            <span class="hero-line"><span id="type-line-2">Creating </span><em id="type-line-2-em">impact.</em><span
+                class="type-caret" id="caret-line-2"></span></span>
+          </span>
+        </h1>
+
+        <div class="hero-split">
+          <div class="hero-intro-col reveal" data-delay="120">
+            <p class="hero-lead">
+              We build scalable web, mobile, and AI solutions that help modern businesses innovate, automate, and scale
+              with confidence.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary magnetic">
+                <span>Start Your Project</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#work" class="btn btn-outline">Explore Our Products</a>
+            </div>
+
+            <dl class="hero-facts">
+              <div class="fact-item">
+                <dt class="mono">SPECIALIZATION</dt>
+                <dd>Custom Software • AI • Cloud</dd>
+              </div>
+              <div class="fact-item">
+                <dt class="mono">EXPERIENCE</dt>
+                <dd>15+ Years Engineering Craft</dd>
+              </div>
+              <div class="fact-item">
+                <dt class="mono">PROCESS</dt>
+                <dd>Discover → Build → Deploy → Support</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Interactive Real Product Showcase Stage -->
+          <div class="hero-stage reveal" data-delay="160" id="hero-stage-tilt">
+            <div class="stage-toolbar">
+              <span class="mono stage-caption">FEATURED PRODUCTS</span>
+              <div class="stage-switcher" role="tablist" aria-label="Featured CodeCraft Products">
+                <button type="button" class="stage-tab active" role="tab" aria-selected="true"
+                  data-stage="krishnaniti">Krishnaniti</button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                  data-stage="buildvision">BuildVision AI</button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="voter">Voter
+                  Pro</button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false"
+                  data-stage="ledgeros">LedgerOS</button>
+              </div>
+            </div>
+
+            <div class="stage-frame media-stage-frame" id="stage-frame">
+              <div class="stage-media-panel active" data-stage-panel="krishnaniti">
+                <img src="./assets/krishnaiti.png" alt="Krishnaniti Political Management System platform showcase"
+                  loading="eager" />
+                <div class="stage-overlay-badge mono">POLITICAL MANAGEMENT · WEB / CLOUD</div>
+              </div>
+
+              <div class="stage-media-panel" data-stage-panel="buildvision">
+                <img src="./assets/buildvision-ai.png"
+                  alt="BuildVision AI transforming 2D architectural drawings into 3D AR and VR" loading="lazy" />
+                <div class="stage-overlay-badge mono">AI CONSTRUCTION TECH · WEB / AR / VR</div>
+              </div>
+
+              <div class="stage-media-panel" data-stage-panel="voter">
+                <img src="./assets/voter-connect-pro.png"
+                  alt="Voter Connect Pro mobile election management companion app" loading="lazy" />
+                <div class="stage-overlay-badge mono">ELECTION MANAGEMENT · ANDROID / iOS</div>
+              </div>
+
+              <div class="stage-media-panel" data-stage-panel="ledgeros">
+                <img src="./assets/ledgeros.png" alt="LedgerOS cloud-based business management and ERP dashboard"
+                  loading="lazy" />
+                <div class="stage-overlay-badge mono">BUSINESS ERP · WEB / MOBILE</div>
+              </div>
+            </div>
+
+            <div class="stage-footer">
+              <span class="stage-summary" id="stage-summary">Krishnaniti — Complete political management platform for
+                voter campaigns, office operations, and analytics.</span>
+              <button type="button" class="stage-inspect-link" id="stage-inspect-btn">View product details ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Editorial Ticker (Real Values & Capabilities) -->
+    <div class="editorial-ticker" aria-label="CodeCraft Core Capabilities and Values">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>CUSTOM SOFTWARE DEVELOPMENT</span><i aria-hidden="true">✦</i>
+          <em>AI &amp; Automation Solutions</em><i aria-hidden="true">✦</i>
+          <span>CLOUD &amp; DEVOPS</span><i aria-hidden="true">✦</i>
+          <em>Web &amp; Mobile Apps</em><i aria-hidden="true">✦</i>
+          <span>SIMPLICITY · QUALITY · OWNERSHIP · IMPACT</span><i aria-hidden="true">✦</i>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>CUSTOM SOFTWARE DEVELOPMENT</span><i>✦</i>
+          <em>AI &amp; Automation Solutions</em><i>✦</i>
+          <span>CLOUD &amp; DEVOPS</span><i>✦</i>
+          <em>Web &amp; Mobile Apps</em><i>✦</i>
+          <span>SIMPLICITY · QUALITY · OWNERSHIP · IMPACT</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flagship Products & Solutions (Matte Charcoal Gallery Band) -->
+    <section id="work" class="section-ink">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="eyebrow mono">PRODUCTS &amp; SOLUTIONS</span>
+            <h2 class="section-heading">Products &amp; services for innovation at <em>scale.</em></h2>
+          </div>
+
+          <div class="work-controls-right">
+            <div class="work-filters" role="group" aria-label="Filter products by domain">
+              <button type="button" class="work-filter active" data-filter="all">All</button>
+              <button type="button" class="work-filter" data-filter="political">Civic &amp; Election</button>
+              <button type="button" class="work-filter" data-filter="ai">AI &amp; AR/VR</button>
+              <button type="button" class="work-filter" data-filter="erp">Business ERP</button>
+            </div>
+
+            <div class="view-toggle mono" role="group" aria-label="Switch portfolio layout">
+              <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Grid</button>
+              <button type="button" class="view-btn" data-view="index" aria-pressed="false">Index</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid View with REAL Product Visuals -->
+        <div class="work-grid" id="work-grid-view">
+          <!-- Product 1: KRISHNANITI -->
+          <article class="work-card reveal" data-category="political" data-case="krishnaniti">
+            <button type="button" class="work-card-trigger" data-open-case="krishnaniti">
+              <div class="work-visual real-media-card">
+                <img src="./assets/krishnaiti.png" alt="Krishnaniti Political Management System" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-top">
+                  <span class="mono work-tag">POLITICAL MANAGEMENT · WEB / CLOUD</span>
+                  <span class="work-arrow">Inspect product ↗</span>
+                </div>
+                <h3>KRISHNANITI</h3>
+                <p>A complete political management platform to streamline voter campaigns, office operations, and
+                  analytics.</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- Product 2: BUILDVISION AI -->
+          <article class="work-card reveal" data-delay="60" data-category="ai" data-case="buildvision">
+            <button type="button" class="work-card-trigger" data-open-case="buildvision">
+              <div class="work-visual real-media-card">
+                <img src="./assets/buildvision-ai.png" alt="BuildVision AI 2D to 3D AR VR platform" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-top">
+                  <span class="mono work-tag">AI CONSTRUCTION TECH · WEB / AR / VR</span>
+                  <span class="work-arrow">Inspect product ↗</span>
+                </div>
+                <h3>BUILDVISION AI</h3>
+                <p>An AI-powered platform transforming 2D architectural drawings into interactive 3D, AR, and VR
+                  experiences.</p>
+              </div>
+            </button>
+          </article>
+
+          <!-- Product 3: VOTER CONNECT PRO -->
+          <article class="work-card reveal" data-delay="80" data-category="political" data-case="voter">
+            <button type="button" class="work-card-trigger" data-open-case="voter">
+              <div class="work-visual real-media-card">
+                <img src="./assets/voter-connect-pro.png" alt="Voter Connect Pro Android and iOS mobile app"
+                  loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-top">
+                  <span class="mono work-tag">ELECTION MANAGEMENT · ANDROID / iOS</span>
+                  <span class="work-arrow">Inspect product ↗</span>
+                </div>
+                <h3>VOTER CONNECT PRO</h3>
+                <p>A powerful election management app for offline voter search, booth operations, and campaign tracking.
+                </p>
+              </div>
+            </button>
+          </article>
+
+          <!-- Product 4: LEDGEROS -->
+          <article class="work-card reveal" data-delay="120" data-category="erp" data-case="ledgeros">
+            <button type="button" class="work-card-trigger" data-open-case="ledgeros">
+              <div class="work-visual real-media-card">
+                <img src="./assets/ledgeros.png" alt="LedgerOS Business Management ERP System" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-top">
+                  <span class="mono work-tag">BUSINESS MANAGEMENT SYSTEM · WEB / MOBILE</span>
+                  <span class="work-arrow">Inspect product ↗</span>
+                </div>
+                <h3>LEDGEROS</h3>
+                <p>A modern cloud-based ERP platform for managing accounting, invoicing, inventory, and payroll.</p>
+              </div>
+            </button>
+          </article>
+        </div>
+
+        <!-- Architectural Index List View -->
+        <div class="work-index-list" id="work-index-view" hidden>
+          <button type="button" class="index-row" data-category="political" data-open-case="krishnaniti">
+            <span class="mono idx-num">01</span>
+            <strong class="idx-name">KRISHNANITI</strong>
+            <span class="mono idx-cat">POLITICAL MANAGEMENT</span>
+            <span class="idx-metric">Web / Cloud</span>
+            <span class="idx-arrow">↗</span>
+          </button>
+          <button type="button" class="index-row" data-category="ai" data-open-case="buildvision">
+            <span class="mono idx-num">02</span>
+            <strong class="idx-name">BUILDVISION AI</strong>
+            <span class="mono idx-cat">AI CONSTRUCTION TECH</span>
+            <span class="idx-metric">Web / AR / VR</span>
+            <span class="idx-arrow">↗</span>
+          </button>
+          <button type="button" class="index-row" data-category="political" data-open-case="voter">
+            <span class="mono idx-num">03</span>
+            <strong class="idx-name">VOTER CONNECT PRO</strong>
+            <span class="mono idx-cat">ELECTION MANAGEMENT</span>
+            <span class="idx-metric">Android / iOS</span>
+            <span class="idx-arrow">↗</span>
+          </button>
+          <button type="button" class="index-row" data-category="erp" data-open-case="ledgeros">
+            <span class="mono idx-num">04</span>
+            <strong class="idx-name">LEDGEROS</strong>
+            <span class="mono idx-cat">BUSINESS MANAGEMENT SYSTEM</span>
+            <span class="idx-metric">Web / Mobile</span>
+            <span class="idx-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services Interactive Split Ledger -->
+    <section id="services" class="section-paper">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="eyebrow mono">OUR SERVICES</span>
+            <h2 class="section-heading">Expert software services for <em>every stage.</em></h2>
+          </div>
+          <p class="section-note">From strategy and UI/UX to full-stack development, AI integration, and 24/7 cloud
+            maintenance.</p>
+        </div>
+
+        <div class="cap-split">
+          <div class="cap-list reveal" role="tablist" aria-label="CodeCraft Services">
+            <button type="button" class="cap-row active" role="tab" aria-selected="true" data-cap="engineering">
+              <span class="cap-num mono">01</span>
+              <span class="cap-name">Software Engineering &amp; Architecture</span>
+              <span class="cap-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="cap-row" role="tab" aria-selected="false" data-cap="qa">
+              <span class="cap-num mono">02</span>
+              <span class="cap-name">Software Development &amp; QA</span>
+              <span class="cap-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="cap-row" role="tab" aria-selected="false" data-cap="ai">
+              <span class="cap-num mono">03</span>
+              <span class="cap-name">AI &amp; Automation Solutions</span>
+              <span class="cap-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="cap-row" role="tab" aria-selected="false" data-cap="cloud">
+              <span class="cap-num mono">04</span>
+              <span class="cap-name">Cloud Deployment &amp; Support</span>
+              <span class="cap-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <aside class="cap-detail reveal" data-delay="80" id="cap-detail">
+            <div class="cap-detail-top">
+              <span class="mono cap-detail-code" id="cap-code">SERVICE 01</span>
+              <span class="mono cap-detail-cadence" id="cap-cadence">STRATEGY · ARCHITECTURE · UI/UX</span>
+            </div>
+            <h3 id="cap-title">Software Engineering &amp; Architecture</h3>
+            <p id="cap-desc">
+              We design and build scalable, secure, and high-performance software tailored to your business goals—from
+              detailed codebase audits and system architecture to production UI/UX flows.
+            </p>
+
+            <div class="cap-detail-grid">
+              <div>
+                <h4 class="mono">SERVICE FOCUS</h4>
+                <ul id="cap-deliverables">
+                  <li>Custom Software Development</li>
+                  <li>System Architecture &amp; Database Design</li>
+                  <li>UI/UX Prototyping &amp; Design Systems</li>
+                  <li>Technical Roadmaps &amp; API Contracts</li>
+                </ul>
+              </div>
+              <div class="service-visual-thumb">
+                <img src="./assets/studio-strategy.svg" id="cap-img" alt="CodeCraft Services Architecture Visualization"
+                  loading="lazy" />
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- About CodeCraft & Studio Culture Gallery -->
+    <section id="about" class="section-stone">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-copy-col reveal">
+            <span class="eyebrow mono">ABOUT CODECRAFT SOLUTIONS</span>
+            <h2 class="section-heading">We build technology that solves real <em>problems.</em></h2>
+            <p class="about-lead">
+              At CodeCraft Solutions, we’re a team of passionate builders, thinkers, and problem solvers. We combine
+              creativity with engineering to deliver smart, scalable, and impactful digital products for startups, SMEs,
+              and enterprises.
+            </p>
+
+            <div class="values-strip">
+              <span class="mono values-label">OUR CORE VALUES</span>
+              <div class="values-pills mono">
+                <span>Simplicity</span>
+                <span>Quality</span>
+                <span>Collaboration</span>
+                <span>Ownership</span>
+                <span>Impact</span>
+              </div>
+            </div>
+
+            <div class="approach-mini-steps">
+              <span class="mono values-label">OUR 6-STEP DELIVERY APPROACH</span>
+              <div class="mini-pipeline mono">
+                <span>Discover</span><i>→</i>
+                <span>Plan</span><i>→</i>
+                <span>Design</span><i>→</i>
+                <span>Develop</span><i>→</i>
+                <span>Deploy</span><i>→</i>
+                <span>Support</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-gallery-col reveal" data-delay="100">
+            <div class="gallery-tabs" role="tablist" aria-label="CodeCraft Studio Environments">
+              <button type="button" class="gallery-tab active" role="tab" aria-selected="true" data-gal="office">Studio
+                &amp; Strategy</button>
+              <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gal="desk">Engineering
+                Craft</button>
+              <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gal="infra">Cloud
+                Infrastructure</button>
+            </div>
+            <div class="gallery-frame">
+              <img src="./assets/studio-strategy.svg" id="gallery-main-img"
+                alt="CodeCraft Solutions end-to-end delivery blueprint and studio values" loading="lazy" />
+              <div class="gallery-caption mono" id="gallery-caption">
+                CODECRAFT STUDIO · WHERE CLEAN CODE DRIVES DIGITAL INNOVATION
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us + Interactive Live Architecture Schematic -->
+    <section id="architecture" class="section-ink blueprint-section">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="eyebrow mono">WHY CHOOSE CODECRAFT</span>
+            <h2 class="section-heading">Building digital innovation. Delivering business <em>growth.</em></h2>
+          </div>
+
+          <div class="bp-tabs" role="tablist" aria-label="CodeCraft Reference Architectures">
+            <button type="button" class="bp-tab active" role="tab" aria-selected="true" data-bp="saas">01. Custom SaaS
+              Core</button>
+            <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp="ai">02. AI &amp;
+              Automation</button>
+            <button type="button" class="bp-tab" role="tab" aria-selected="false" data-bp="cloud">03. Enterprise
+              Cloud</button>
+          </div>
+        </div>
+
+        <!-- 4 Real Why Choose Us Pillars -->
+        <div class="why-grid reveal">
+          <article class="why-card">
+            <span class="mono why-num">01</span>
+            <h3>Custom Software Development</h3>
+            <p>We build scalable web, mobile, AI, and enterprise software tailored directly to your business logic.</p>
+          </article>
+          <article class="why-card">
+            <span class="mono why-num">02</span>
+            <h3>AI-Powered Innovation</h3>
+            <p>Leverage AI automation, intelligent workflows, data analytics, and custom AI solutions to work smarter.
+            </p>
+          </article>
+          <article class="why-card">
+            <span class="mono why-num">03</span>
+            <h3>Enterprise-Grade Security</h3>
+            <p>Bank-level security, encrypted infrastructure, secure authentication, and reliable cloud architecture.
+            </p>
+          </article>
+          <article class="why-card">
+            <span class="mono why-num">04</span>
+            <h3>End-to-End Partnership</h3>
+            <p>From strategy and UI/UX to development, deployment, maintenance, and continuous support at every stage.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive SVG Schematic -->
+        <div class="blueprint-grid reveal" data-delay="80">
+          <div class="bp-canvas-card">
+            <div class="bp-canvas-head mono">
+              <span id="bp-schema-title">SCHEMATIC 01 · CUSTOM SAAS &amp; ERP CORE</span>
+              <span>CLICK ANY NODE TO INSPECT</span>
+            </div>
+
+            <div class="bp-schematic" id="bp-schematic">
+              <svg class="bp-lines-svg" viewBox="0 0 640 240" fill="none" aria-hidden="true">
+                <path class="bp-wire" d="M88 120 H208" />
+                <path class="bp-wire" d="M260 120 H380" />
+                <path class="bp-wire" d="M432 120 C475 120, 475 62, 520 62" />
+                <path class="bp-wire" d="M432 120 C475 120, 475 178, 520 178" />
+                <path class="bp-signal" d="M88 120 H208 H380" />
+                <path class="bp-signal bp-signal-2" d="M380 120 C475 120, 475 62, 520 62" />
+              </svg>
+
+              <button type="button" class="bp-node pos-1 active" data-node="0">
+                <span class="mono">01</span>
+                <strong id="bp-n0-name">Web &amp; Mobile Clients</strong>
+              </button>
+              <button type="button" class="bp-node pos-2" data-node="1">
+                <span class="mono">02</span>
+                <strong id="bp-n1-name">API &amp; Auth Gateway</strong>
+              </button>
+              <button type="button" class="bp-node pos-3" data-node="2">
+                <span class="mono">03</span>
+                <strong id="bp-n2-name">Business Logic Engine</strong>
+              </button>
+              <button type="button" class="bp-node pos-4" data-node="3">
+                <span class="mono">04</span>
+                <strong id="bp-n3-name">Database Systems</strong>
+              </button>
+              <button type="button" class="bp-node pos-5" data-node="4">
+                <span class="mono">05</span>
+                <strong id="bp-n4-name">CI/CD &amp; Cloud Ops</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="bp-inspector">
+            <span class="mono bp-node-badge" id="bp-node-badge">NODE 01 · FRONTEND LAYER</span>
+            <h3 id="bp-node-title">Responsive Web &amp; Mobile Clients</h3>
+            <p id="bp-node-desc">
+              Built with React, Next.js, and native/cross-platform mobile frameworks for smooth interfaces, offline
+              field sync (like Voter Connect Pro), and instant page loads.
+            </p>
+            <div class="bp-specs-rows">
+              <div class="bp-spec-item">
+                <span class="mono">ENGINEERING FOCUS</span>
+                <strong id="bp-node-metric">UI/UX Craft · Offline Readiness</strong>
+              </div>
+              <div class="bp-spec-item">
+                <span class="mono">QUALITY GATE</span>
+                <strong id="bp-node-fallback">End-to-End QA &amp; Performance Testing</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources & Articles (Real CodeCraft Articles) -->
+    <section id="insights" class="section-crisp">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="eyebrow mono">RESOURCES &amp; INSIGHTS</span>
+            <h2 class="section-heading">Resources for building the future of <em>technology.</em></h2>
+          </div>
+          <p class="section-note">Perspectives from our engineering team on AI automation, custom software architecture,
+            and cloud transformation.</p>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card reveal">
+            <button type="button" class="article-trigger" data-open-article="0">
+              <div class="article-img-wrap">
+                <img src="./assets/insight-ai.svg" alt="How AI is Transforming Modern Business Operations"
+                  loading="lazy" />
+              </div>
+              <div class="article-body">
+                <span class="mono article-tag">AI &amp; AUTOMATION</span>
+                <h3>How AI is Transforming Modern Business Operations</h3>
+                <span class="article-read">Read perspective ↗</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="article-card reveal" data-delay="60">
+            <button type="button" class="article-trigger" data-open-article="1">
+              <div class="article-img-wrap">
+                <img src="./assets/insight-custom.svg"
+                  alt="Why Every Business Needs Custom Software Instead of Off-the-Shelf Solutions" loading="lazy" />
+              </div>
+              <div class="article-body">
+                <span class="mono article-tag">CUSTOM ENGINEERING</span>
+                <h3>Why Every Business Needs Custom Software Instead of Off-the-Shelf Solutions</h3>
+                <span class="article-read">Read perspective ↗</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="article-card reveal" data-delay="120">
+            <button type="button" class="article-trigger" data-open-article="2">
+              <div class="article-img-wrap">
+                <img src="./assets/insight-cloud.svg" alt="The Future of Cloud, Automation and Digital Transformation"
+                  loading="lazy" />
+              </div>
+              <div class="article-body">
+                <span class="mono article-tag">CLOUD &amp; DIGITAL SCALE</span>
+                <h3>The Future of Cloud, Automation &amp; Digital Transformation</h3>
+                <span class="article-read">Read perspective ↗</span>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Perspectives (Real Feedback from codecraft-branding.js) -->
+    <section id="perspectives" class="section-paper border-top-line">
+      <div class="container">
+        <div class="perspectives-wrap reveal">
+          <div class="perspectives-top">
+            <span class="eyebrow mono">CLIENT FEEDBACK</span>
+            <div class="quote-controls">
+              <button type="button" class="quote-tab active" data-quote="0">Custom Platform</button>
+              <button type="button" class="quote-tab" data-quote="1">AI Automation</button>
+              <button type="button" class="quote-tab" data-quote="2">Cloud Systems</button>
+            </div>
+          </div>
+
+          <blockquote class="featured-quote">
+            <p id="quote-body">
+              “CodeCraft Solutions transformed our business with a custom software platform that streamlined operations,
+              improved productivity, and delivered exceptional performance from day one.”
+            </p>
+            <footer class="quote-meta">
+              <div>
+                <strong id="quote-author">Enterprise Operations Partner</strong>
+                <span id="quote-role">Custom Software &amp; Cloud Deployment</span>
+              </div>
+              <span class="mono quote-outcome" id="quote-outcome">DAY-ONE PERFORMANCE · FULL-CYCLE DELIVERY</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Real Pune Studio Details -->
+    <section id="contact" class="section-stone">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-left reveal">
+            <span class="eyebrow mono">START YOUR PROJECT</span>
+            <h2 class="section-heading">Discuss your custom software &amp; product <em>needs.</em></h2>
+            <p class="contact-copy">
+              Tell us about your business goals, product idea, or digital transformation requirements. Our team will
+              recommend the right technology stack, architecture, and development roadmap.
+            </p>
+
+            <div class="studio-clocks">
+              <div class="clock-row">
+                <span class="mono">PUNE HEADQUARTERS (IST)</span>
+                <strong class="mono" id="clock-blr">--:--</strong>
+              </div>
+              <div class="clock-row">
+                <span class="mono">PHONE LINES</span>
+                <div class="phone-stack mono">
+                  <a href="tel:+918788114603">+91 8788114603</a>
+                  <a href="tel:+917058731515">+91 7058731515</a>
+                </div>
+              </div>
+              <div class="clock-row">
+                <span class="mono">OFFICE ADDRESS</span>
+                <a href="https://maps.google.com/?q=Prabhat+Road+Pune+411004" target="_blank" rel="noopener noreferrer"
+                  class="addr-link">
+                  Building: Vinayak, Flt No: 1/13, Ground floor, Prabhat Road Lane No 10, Swaroop Hotel Lane, Near
+                  Sanjeevan Ayurved, Deccan, Pune 411004 ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="direct-box">
+              <span class="mono direct-lbl">DIRECT EMAIL</span>
+              <div class="direct-row">
+                <a href="mailto:info@codecraft.net.in" class="direct-link">info@codecraft.net.in</a>
+                <button type="button" id="copy-email-btn" class="copy-pill mono">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right reveal" data-delay="80">
+            <form id="contact-form" class="inquiry-form" novalidate>
+              <div class="scope-block">
+                <span class="mono scope-lbl">SELECT SERVICE FOCUS</span>
+                <div class="pill-group" data-pill-group="service">
+                  <button type="button" class="scope-pill active" data-val="Custom Software Development">Custom
+                    Software</button>
+                  <button type="button" class="scope-pill" data-val="Web Development">Web Development</button>
+                  <button type="button" class="scope-pill" data-val="Mobile App Development">Mobile App</button>
+                  <button type="button" class="scope-pill" data-val="AI &amp; Automation">AI &amp; Automation</button>
+                  <button type="button" class="scope-pill" data-val="UI/UX Design">UI/UX Design</button>
+                  <button type="button" class="scope-pill" data-val="Cloud &amp; DevOps">Cloud &amp; DevOps</button>
+                </div>
+              </div>
+
+              <div class="scope-block">
+                <span class="mono scope-lbl">ENGAGEMENT TIER</span>
+                <div class="pill-group" data-pill-group="budget">
+                  <button type="button" class="scope-pill" data-val="Essential / MVP">Essential / MVP</button>
+                  <button type="button" class="scope-pill active" data-val="Professional / Growth">Professional</button>
+                  <button type="button" class="scope-pill" data-val="Enterprise Custom">Enterprise</button>
+                  <button type="button" class="scope-pill" data-val="Product Demo">Product Demo</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cf-name">Full Name *</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your full name" required
+                    autocomplete="name" />
+                  <span class="err-msg" id="err-name" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="cf-email">Work Email *</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" required
+                    autocomplete="email" />
+                  <span class="err-msg" id="err-email" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cf-company">Company Name</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Your Company / Organization"
+                    autocomplete="organization" />
+                </div>
+                <div class="field">
+                  <label for="cf-location">Phone / City</label>
+                  <input type="text" id="cf-location" name="location" placeholder="+91 98... · Pune / Mumbai" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cf-brief">Project Details *</label>
+                <textarea id="cf-brief" name="brief" rows="4"
+                  placeholder="Tell us about your product goals, timeline, or which CodeCraft product (Krishnaniti, BuildVision AI, Voter Connect Pro, LedgerOS) you'd like to explore..."
+                  required></textarea>
+                <span class="err-msg" id="err-brief" aria-live="polite"></span>
+              </div>
+
+              <div class="consent-field">
+                <label class="consent-check-label" for="cf-consent">
+                  <input type="checkbox" id="cf-consent" name="consent" required />
+                  <span>I agree to the <a href="./privacy-policy.html" class="inline-legal-link">Privacy Policy</a> and
+                    <a href="./terms-and-conditions.html" class="inline-legal-link">Terms &amp; Conditions</a>.</span>
+                </label>
+                <span class="err-msg" id="err-consent" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full magnetic">
+                <span>Request Consultation</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <div id="form-confirmation" class="form-confirmation" hidden aria-live="polite">
+              <span class="mono conf-badge">INQUIRY PREPARED</span>
+              <h3>Thanks, <span id="conf-name">Partner</span>. Your project summary is ready.</h3>
+              <pre class="conf-summary mono" id="conf-summary"></pre>
+              <div class="conf-actions">
+                <a id="mailto-btn" href="mailto:info@codecraft.net.in" class="btn btn-primary">Send to
+                  info@codecraft.net.in</a>
+                <button type="button" id="edit-brief-btn" class="btn btn-outline">Edit Details</button>
+              </div>
+              <p class="conf-note">Click above to send your inquiry directly from your email client, or call our Pune
+                office on +91 8788114603.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Monument Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-brand-lockup">
+            <span class="footer-logo-svg" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="#F4F1EA" />
+                <path d="M42 14H18L13 19V45L18 50H42V43H20V21H42V14Z" fill="#111110" />
+                <path d="M51 24H31.5L27 28.5V35.5L31.5 40H51V35H32.5V29H51V24Z" fill="#E0411E" />
+              </svg>
+            </span>
+            <div class="footer-wordmark">CodeCraft <em>Solutions</em></div>
+          </div>
+          <p>We build premium web, mobile, and AI solutions that automate workflows, drive efficiency, and scale with
+            your growth.</p>
+          <form id="newsletter-form" class="footer-dispatch" novalidate>
+            <label for="newsletter-email" class="sr-only">Product and engineering updates email</label>
+            <input type="email" id="newsletter-email" placeholder="Product &amp; engineering updates..." required />
+            <button type="submit" class="mono">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h4 class="mono">PRODUCTS</h4>
+            <ul>
+              <li><a href="#work">Krishnaniti</a></li>
+              <li><a href="#work">BuildVision AI</a></li>
+              <li><a href="#work">Voter Connect Pro</a></li>
+              <li><a href="#work">LedgerOS ERP</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mono">PUNE HEADQUARTERS</h4>
+            <ul>
+              <li>Vinayak, Flt No 1/13, Ground floor</li>
+              <li>Prabhat Road Lane No 10, Deccan</li>
+              <li>Pune 411004, Maharashtra</li>
+              <li><a href="https://maps.google.com/?q=Prabhat+Road+Pune+411004" target="_blank"
+                  rel="noopener noreferrer">Open Google Maps ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mono">DIRECT CONTACT</h4>
+            <ul>
+              <li><a href="mailto:info@codecraft.net.in">info@codecraft.net.in</a></li>
+              <li><a href="tel:+918788114603">+91 8788114603</a></li>
+              <li><a href="tel:+917058731515">+91 7058731515</a></li>
+              <li><button type="button" class="footer-cmdk-link" id="footer-cmdk-btn">Command Menu (⌘K)</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-monument" aria-hidden="true">CODECRAFT®</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CodeCraft Solutions. All Rights Reserved.</span>
+        <div class="footer-legal-links mono">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <span>·</span>
+          <a href="./terms-and-conditions.html">Terms &amp; Conditions</a>
+          <span>·</span>
+          <a href="./cookie-policy.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Product & Article Dossier Drawer -->
+  <div id="case-drawer" class="case-drawer" hidden aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-top">
+        <span class="mono drawer-tag" id="drawer-tag">PRODUCT DOSSIER</span>
+        <button type="button" id="drawer-close-btn" class="icon-btn" aria-label="Close dossier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-media-wrap">
+          <img id="drawer-img" src="./assets/krishnaiti.png" alt="" />
+        </div>
+        <h2 id="drawer-title">KRISHNANITI</h2>
+        <p class="drawer-lead" id="drawer-lead"></p>
+
+        <div class="drawer-stats" id="drawer-stats"></div>
+
+        <div class="drawer-section">
+          <h4 class="mono">OVERVIEW &amp; CAPABILITIES</h4>
+          <p id="drawer-context"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h4 class="mono">ARCHITECTURE &amp; DELIVERY</h4>
+          <p id="drawer-solution"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h4 class="mono">MODULES &amp; PLATFORM</h4>
+          <div class="drawer-stack mono" id="drawer-stack"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <a href="#contact" id="drawer-cta" class="btn btn-primary btn-full">Request Demo / Discuss Build →</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Cmd+K Quick Command Palette -->
+  <div id="cmdk-modal" class="cmdk-modal" hidden aria-hidden="true">
+    <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Quick Navigation Command Menu">
+      <div class="cmdk-input-row">
+        <span class="mono cmdk-prompt">&gt;</span>
+        <input type="text" id="cmdk-input" placeholder="Search products, services, Pune HQ, or switch theme..."
+          autocomplete="off" />
+        <button type="button" id="cmdk-close" class="cmdk-esc mono">ESC</button>
+      </div>
+      <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/main.js"></script>
+</body>
+
+</html>
