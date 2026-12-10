@@ -1692,6 +1692,21 @@ em {
 /* ==========================================================================
    Client Perspectives (Editorial Pull Quote)
    ========================================================================== */
+.perspectives-sticky {
+  padding: 0;
+  min-height: 240vh;
+  position: relative;
+}
+
+.perspectives-sticky-viewport {
+  position: sticky;
+  top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+  padding: clamp(44px, 6vw, 72px) 0;
+}
+
 .perspectives-wrap {
   max-width: 960px;
 }
@@ -1735,6 +1750,33 @@ em {
   line-height: 1.24;
   letter-spacing: -0.015em;
   margin-bottom: 28px;
+}
+
+.quote-word {
+  display: inline;
+  color: var(--text-main);
+  opacity: 1;
+  transition: color 180ms var(--ease);
+}
+
+.quote-word.is-read {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspectives-sticky {
+    min-height: auto;
+  }
+
+  .perspectives-sticky-viewport {
+    position: static;
+    min-height: auto;
+  }
+
+  .quote-word {
+    color: var(--text-main);
+    transition: none;
+  }
 }
 
 .quote-meta {

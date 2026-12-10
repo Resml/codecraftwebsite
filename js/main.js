@@ -884,7 +884,81 @@
     },
   ];
 
+  const quoteBodyEl = document.getElementById('quote-body');
+  const quoteSectionEl = document.getElementById('perspectives');
   const quoteTabs = Array.from(document.querySelectorAll('.quote-tab'));
+  const siteHeaderEl = document.getElementById('site-header');
+
+  let quoteWordNodes = [];
+  let quoteRafId = 0;
+
+  function renderQuoteWords(text) {
+    if (!quoteBodyEl) return;
+    quoteBodyEl.setAttribute('aria-label', text);
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    quoteBodyEl.innerHTML = words
+      .map((word) => {
+        const safe = word
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        return `<span class="quote-word">${safe}</span>`;
+      })
+      .join(' ');
+    quoteWordNodes = Array.from(quoteBodyEl.querySelectorAll('.quote-word'));
+  }
+
+  function updateQuoteScrollHighlight() {
+    quoteRafId = 0;
+    if (!quoteSectionEl || !quoteWordNodes.length) return;
+
+    if (prefersReducedMotion) {
+      quoteWordNodes.forEach((node) => node.classList.remove('is-read'));
+      return;
+    }
+
+    const headerOffset = siteHeaderEl ? siteHeaderEl.offsetHeight : 74;
+    const rect = quoteSectionEl.getBoundingClientRect();
+    const viewportH = window.innerHeight || 800;
+    const stickyViewportH = Math.max(240, viewportH - headerOffset);
+    const travel = Math.max(1, quoteSectionEl.offsetHeight - stickyViewportH);
+    const scrolled = headerOffset - rect.top;
+    const progress = Math.max(0, Math.min(1, scrolled / travel));
+    const readCount =
+      progress <= 0
+        ? 0
+        : Math.min(quoteWordNodes.length, Math.ceil(progress * quoteWordNodes.length));
+
+    quoteWordNodes.forEach((node, idx) => {
+      node.classList.toggle('is-read', idx < readCount);
+    });
+  }
+
+  function requestQuoteScrollUpdate() {
+    if (quoteRafId) return;
+    if (typeof requestAnimationFrame === 'function') {
+      quoteRafId = requestAnimationFrame(updateQuoteScrollHighlight);
+    } else {
+      updateQuoteScrollHighlight();
+    }
+  }
+
+  function setQuoteSlide(item) {
+    if (!item) return;
+    renderQuoteWords(item.body);
+    document.getElementById('quote-author').textContent = item.author;
+    document.getElementById('quote-role').textContent = item.role;
+    document.getElementById('quote-outcome').textContent = item.outcome;
+    updateQuoteScrollHighlight();
+  }
+
+  // Initialize crisp black words on startup, highlighting progressively on sticky scroll
+  renderQuoteWords(QUOTES[0].body);
+  updateQuoteScrollHighlight();
+
+  window.addEventListener('scroll', requestQuoteScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestQuoteScrollUpdate, { passive: true });
+
   quoteTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.getAttribute('data-quote'));
@@ -892,10 +966,7 @@
       if (!item) return;
 
       quoteTabs.forEach((t) => t.classList.toggle('active', t === btn));
-      document.getElementById('quote-body').textContent = item.body;
-      document.getElementById('quote-author').textContent = item.author;
-      document.getElementById('quote-role').textContent = item.role;
-      document.getElementById('quote-outcome').textContent = item.outcome;
+      setQuoteSlide(item);
     });
   });
 

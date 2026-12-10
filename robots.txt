@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /invoice/
+Disallow: /visiting-cards/
+Disallow: /id-card/
 
-Sitemap: https://codecraft.net.in/sitemap.xml
+Sitemap: https://www.codecraft.net.in/sitemap.xml
